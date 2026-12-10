@@ -1,0 +1,30 @@
+<%-- Product form fields shared by product_create.jsp and product_update.jsp.
+     Field names match the database columns and the parameters read in AdminProductServlet.readForm(). --%>
+<div class="col-md-8">
+  <label class="form-label" for="product_name">Product name</label>
+  <input class="form-control" id="product_name" name="product_name" type="text" required maxlength="100"
+         value="<c:out value='${product.productName}'/>" placeholder="e.g. Aero 14 Ultrabook">
+</div>
+<div class="col-md-4">
+  <label class="form-label" for="product_price">Price (USD)</label>
+  <div class="input-group">
+    <span class="input-group-text">$</span>
+    <input class="form-control" id="product_price" name="product_price" type="number" required min="0" max="99999999.99" step="0.01"
+           value="<c:out value='${product.productPrice}'/>" placeholder="0.00">
+  </div>
+</div>
+<div class="col-12">
+  <label class="form-label" for="product_description">Description</label>
+  <textarea class="form-control" id="product_description" name="product_description" rows="3" required maxlength="500"
+            placeholder="Key specs and selling points"><c:out value="${product.productDescription}"/></textarea>
+</div>
+<div class="col-md-6">
+  <label class="form-label" for="product_color">Color</label>
+  <input class="form-control" id="product_color" name="product_color" type="text" required maxlength="30"
+         value="<c:out value='${product.productColor}'/>" placeholder="e.g. Space Gray">
+</div>
+<div class="col-md-6">
+  <label class="form-label" for="product_size">Size</label>
+  <input class="form-control" id="product_size" name="product_size" type="text" required maxlength="30"
+         value="<c:out value='${product.productSize}'/>" placeholder="e.g. 14 in, 44 mm, One Size">
+</div>

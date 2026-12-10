@@ -1,0 +1,47 @@
+/* AA Computers and Technology theme, layered on Bootstrap 5 */
+:root {
+  --hd-navy: #0b1220;
+  --hd-navy-2: #111a2e;
+  --hd-cyan: #0dcaf0;
+}
+
+.hd-nav { background: var(--hd-navy); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+.hd-search { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.15); color: #fff; }
+.hd-search::placeholder { color: rgba(255,255,255,.5); }
+.hd-search:focus { background: rgba(255,255,255,.12); color: #fff; }
+
+/* Hero: a dark gradient, with images/hero.jpg layered underneath when it exists */
+.hd-hero {
+  background:
+    linear-gradient(100deg, rgba(11,18,32,.85) 0%, rgba(11,18,32,.45) 45%, rgba(11,18,32,0) 100%),
+    var(--hero-img, none) center / cover no-repeat,
+    radial-gradient(circle at 80% 30%, #0d6efd 0%, transparent 45%),
+    var(--hd-navy);
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+}
+
+
+.hd-card { transition: transform .15s ease, box-shadow .15s ease; border-radius: 1rem; overflow: hidden; }
+.hd-card:hover { transform: translateY(-4px); box-shadow: 0 .75rem 1.5rem rgba(11,18,32,.12) !important; }
+.hd-img-wrap { display: block; background: #f1f4f9; aspect-ratio: 4 / 3; overflow: hidden; }
+.hd-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 1rem; transition: transform .2s ease; }
+.hd-card:hover .hd-img-wrap img { transform: scale(1.04); }
+.hd-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.hd-detail-img { aspect-ratio: 1 / 1; object-fit: contain; background: #f1f4f9; }
+
+.hd-thumb { width: 48px; height: 48px; object-fit: contain; padding: 2px; border-radius: .5rem; background: #f1f4f9; }
+.hd-thumb-lg { aspect-ratio: 1 / 1; object-fit: contain; background: #f1f4f9; }
+.hd-desc { max-width: 320px; }
+
+.hd-subnav .nav-link { color: #495057; padding-top: .9rem; padding-bottom: .9rem; }
+.hd-subnav .nav-link.active { color: #0d6efd; }
+
+.hd-login { background: radial-gradient(circle at 20% 10%, #12305e 0%, var(--hd-navy) 55%); }
+
+.hd-footer { background: var(--hd-navy); color: rgba(255,255,255,.6); }
+.hd-footer a { color: rgba(255,255,255,.85); text-decoration: none; }
+.hd-footer a:hover { color: var(--hd-cyan); }
+.hd-cart-img { width: 72px; height: 72px; object-fit: contain; background: #f1f4f9; border-radius: .75rem; padding: 6px; }

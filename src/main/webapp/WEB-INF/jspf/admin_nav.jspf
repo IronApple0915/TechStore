@@ -1,0 +1,43 @@
+<%-- Admin navigation. The including page sets "active" to create | read | update | delete. --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<nav class="navbar navbar-dark hd-nav">
+  <div class="container py-1 d-flex flex-wrap gap-3">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="${ctx}/admin/product/read">
+      <img src="${ctx}/images/logo.svg" alt="" width="30" height="30"> AA <span class="text-info">Computers &amp; Technology</span>
+      <span class="badge text-bg-info ms-1">Admin</span>
+    </a>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <span class="text-white-50 small"><i class="bi bi-person-circle"></i> <c:out value="${sessionScope.user}"/></span>
+      <a class="btn btn-sm btn-outline-light" href="${ctx}/store" target="_blank"><i class="bi bi-shop"></i> View store</a>
+      <%-- Logout is a POST so a link or image cannot log the admin out. --%>
+      <form action="${ctx}/admin/logout" method="post" class="m-0"><button class="btn btn-sm btn-light" type="submit"><i class="bi bi-box-arrow-right"></i> Logout</button></form>
+    </div>
+  </div>
+</nav>
+<div class="hd-subnav border-bottom bg-white">
+  <div class="container">
+    <ul class="nav nav-underline">
+      <li class="nav-item"><a class="nav-link ${active eq 'create' ? 'active' : ''}" href="${ctx}/admin/product/create"><i class="bi bi-plus-circle"></i> Create</a></li>
+      <li class="nav-item"><a class="nav-link ${active eq 'read' ? 'active' : ''}" href="${ctx}/admin/product/read"><i class="bi bi-table"></i> Read</a></li>
+      <li class="nav-item"><a class="nav-link ${active eq 'update' ? 'active' : ''}" href="${ctx}/admin/product/update"><i class="bi bi-pencil-square"></i> Update</a></li>
+      <li class="nav-item"><a class="nav-link ${active eq 'delete' ? 'active' : ''}" href="${ctx}/admin/product/delete"><i class="bi bi-trash"></i> Delete</a></li>
+    </ul>
+  </div>
+</div>
+<div class="container pt-4">
+  <%-- One-time "flash" message set by a servlet before a redirect --%>
+  <c:if test="${not empty sessionScope.flash}">
+    <div class="alert alert-${sessionScope.flashType} alert-dismissible fade show" role="alert">
+      <c:out value="${sessionScope.flash}"/>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <c:remove var="flash" scope="session"/>
+    <c:remove var="flashType" scope="session"/>
+  </c:if>
+  <c:if test="${not empty errors}">
+    <div class="alert alert-danger" role="alert">
+      <strong>Please fix the following:</strong>
+      <ul class="mb-0"><c:forEach var="err" items="${errors}"><li><c:out value="${err}"/></li></c:forEach></ul>
+    </div>
+  </c:if>
+</div>

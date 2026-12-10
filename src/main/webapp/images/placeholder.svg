@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#eef2f8"/>
+  <g fill="none" stroke="#9aa8bf" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="130" y="95" width="140" height="90" rx="8"/>
+    <path d="M110 200 H290 L276 214 H124 Z"/>
+  </g>
+  <text x="200" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#7d8ba3">Image coming soon</text>
+</svg>

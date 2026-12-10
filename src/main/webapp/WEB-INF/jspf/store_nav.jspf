@@ -1,0 +1,18 @@
+<%-- Public storefront navigation bar --%>
+<nav class="navbar navbar-expand-md navbar-dark hd-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="${pageContext.request.contextPath}/store">
+      <img src="${pageContext.request.contextPath}/images/logo.svg" alt="" width="32" height="32"> AA <span class="text-info">Computers &amp; Technology</span>
+    </a>
+    <form class="d-flex ms-md-4 flex-grow-1 my-2 my-md-0" action="${pageContext.request.contextPath}/store" method="get" role="search">
+      <input class="form-control form-control-sm hd-search" type="search" name="q" placeholder="Search laptops, phones, audio..." value="<c:out value='${q}'/>" aria-label="Search products">
+    </form>
+    <div class="d-flex gap-2 ms-md-3">
+      <a class="btn btn-sm btn-outline-light" href="${pageContext.request.contextPath}/store"><i class="bi bi-grid"></i> Shop</a>
+      <a class="btn btn-sm btn-outline-light position-relative" href="${pageContext.request.contextPath}/cart"><i class="bi bi-cart3"></i> Cart
+        <c:if test="${sessionScope.cartCount gt 0}"><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">${sessionScope.cartCount}</span></c:if>
+      </a>
+      <a class="btn btn-sm btn-info" href="${pageContext.request.contextPath}/admin/product/read"><i class="bi bi-shield-lock"></i> Admin</a>
+    </div>
+  </div>
+</nav>
